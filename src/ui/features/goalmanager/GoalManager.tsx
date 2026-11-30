@@ -32,6 +32,8 @@ export function GoalManager(props: Props) {
     setEmojiPickerIsOpen(true)
   }
 
+  const dispatch = useAppDispatch()
+
   const pickEmojiOnClick = (emoji: BaseEmoji, event: React.MouseEvent) => {
     event.stopPropagation()
 
@@ -47,9 +49,8 @@ export function GoalManager(props: Props) {
     }
 
     dispatch(updateGoalRedux(updatedGoal))
+    updateGoalApi(props.goal.id, updatedGoal)
   }
-
-  const dispatch = useAppDispatch()
 
   const goal = useAppSelector(selectGoalsMap)[props.goal.id]
 
